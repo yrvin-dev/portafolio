@@ -42,3 +42,7 @@ If you want to contact me you can reach me at [Twitter](https://www.x.com/codewi
 ## License
 
 MIT
+
+## Créditos
+
+Este portafolio está basado en el template [vCard - Personal portfolio](https://github.com/codewithsadee/vcard-personal-portfolio) creado por [codewithsadee](https://github.com/codewithsadee), publicado bajo licencia MIT. El aviso de copyright original se conserva en el archivo [LICENSE](./LICENSE).
