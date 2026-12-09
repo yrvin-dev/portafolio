@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Static personal portfolio of Yrvin Arana (Backend Developer), built on the "vCard" template by codewithsadee (MIT: keep the original copyright in `LICENSE` and the credit in the README). Site content is in Spanish; bracketed placeholders such as `[NOMBRE PROYECTO 1]` mark information still to be filled in. Plain HTML, CSS and vanilla JavaScript: no build step, package manager, linter, or test suite. External dependencies load from CDNs at runtime (Google Fonts "Inter", Ionicons 5.5.2 via unpkg).
+Static personal portfolio of Yrvin Arana (Full Stack Developer), built on the "vCard" template by codewithsadee (MIT: keep the original copyright in `LICENSE` and the credit in the README). Site content is in Spanish; bracketed placeholders such as `[NOMBRE PROYECTO 1]` mark information still to be filled in. Plain HTML, CSS and vanilla JavaScript: no build step, package manager, linter, or test suite. External dependencies load from CDNs at runtime (Google Fonts "Inter", Ionicons 5.5.2 via unpkg).
 
 ## Running locally
 
