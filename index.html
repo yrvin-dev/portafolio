@@ -184,7 +184,7 @@
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
+            <button class="navbar-link" data-nav-link>Casos</button>
           </li>
 
           <li class="navbar-item">
@@ -799,190 +799,177 @@
 
 
       <!--
-        - #BLOG
+        - #CASE STUDIES
       -->
 
-      <article class="blog" data-page="blog">
+      <article class="case-studies" data-page="casos">
 
         <header>
-          <h2 class="h2 article-title">Blog</h2>
+          <h2 class="h2 article-title">Casos de estudio</h2>
         </header>
 
-        <section class="blog-posts">
+        <p class="case-intro">
+          Cómo resolví cada proyecto: el problema, la arquitectura, las decisiones técnicas con su código y los
+          resultados.
+        </p>
 
-          <ul class="blog-posts-list">
+          <section class="case-study">
 
-            <li class="blog-post-item">
-              <a href="#">
+            <figure class="case-cover">
+              <img src="./assets/images/project-taller-freelancer.webp" alt="Inicio de Taller Freelancer con entregas próximas, dominios por vencer y pagos pendientes" loading="lazy">
+            </figure>
 
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-1.jpg" alt="[TÍTULO ARTÍCULO 1]" loading="lazy">
-                </figure>
+            <header class="case-header">
+              <h3 class="h3 case-title">Taller Freelancer</h3>
+              <p class="case-meta">Aplicación web · Proyecto propio · 2026</p>
+              <ul class="case-stack"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Zod</li><li>Tailwind CSS</li><li>Vitest</li><li>Playwright</li><li>Vercel</li></ul>
+              <div class="case-links"><a href="https://tallerfreelance.com/" class="case-link" target="_blank" rel="noopener"><ion-icon name="open-outline"></ion-icon><span>Ver demo</span></a><a href="https://github.com/yrvin-dev/taller-freelancer" class="case-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon><span>Ver código</span></a></div>
+            </header>
 
-                <div class="blog-content">
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Problema</h4>
+              <p class="case-text">Un freelancer maneja, por cada cliente, accesos, enlaces, pagos, fechas de entrega y vencimientos de dominio y hosting. Con esa información dispersa es fácil olvidar una renovación o un cobro, y las contraseñas de los clientes terminan guardadas sin protección.</p>
+            </div>
 
-                  <div class="blog-meta">
-                    <p class="blog-category">[CATEGORÍA]</p>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Solución</h4>
+              <ul class="case-list">
+                <li>Dashboard con login de Google donde cada usuario ve solo sus datos.</li>
+                <li>Ficha por proyecto con pestañas: resumen, cliente, stack, accesos, pagos y notas.</li>
+                <li>Inicio con lo urgente: entregas próximas, dominios por renovar y saldos por cobrar, más un calendario.</li>
+                <li>Credenciales de clientes cifradas, que solo se descifran en el servidor al pulsar "Mostrar".</li>
+              </ul>
+            </div>
 
-                    <span class="dot"></span>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Arquitectura</h4>
+              <ul class="case-list">
+                <li><strong>Frontend y servidor:</strong> Next.js (App Router) con Server Components y Server Actions, sin una API aparte.</li>
+                <li><strong>Datos y auth:</strong> Supabase (PostgreSQL, Auth con Google, Storage privado para miniaturas).</li>
+                <li><strong>Validación:</strong> un mismo esquema Zod valida el formulario y la Server Action.</li>
+                <li><strong>Despliegue:</strong> GitHub Actions corre la CI en cada PR y Vercel publica la rama main.</li>
+              </ul>
+            </div>
 
-                    <time datetime="">[FECHA]</time>
-                  </div>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Decisión técnica: la autorización vive en la base de datos</h4>
+              <p class="case-text">Con Row Level Security, aunque falle el frontend nadie puede leer ni editar datos ajenos. Los tests de integración lo comprueban con dos usuarios: A no accede a lo de B.</p>
+              <pre class="case-code" tabindex="0"><code data-lang="sql">-- Cada usuario solo ve y modifica sus propios proyectos.
+alter table public.projects enable row level security;
 
-                  <h3 class="h3 blog-item-title">[TÍTULO ARTÍCULO 1]</h3>
+create policy "proyectos: leer los propios" on public.projects
+  for select to authenticated using (owner_id = (select auth.uid()));
 
-                  <p class="blog-text">
-                    [RESUMEN ARTÍCULO]
-                  </p>
+create policy "proyectos: editar los propios" on public.projects
+  for update to authenticated
+  using (owner_id = (select auth.uid()))
+  with check (owner_id = (select auth.uid()));</code></pre>
+            </div>
 
-                </div>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Decisión técnica: credenciales cifradas con AES-256-GCM</h4>
+              <p class="case-text">Cada secreto se cifra con un IV aleatorio y datos asociados (AAD) que lo atan a su dueño y su proyecto. Cada uno guarda la versión de la clave, y un script vuelve a cifrar todo cuando se rota la clave.</p>
+              <pre class="case-code" tabindex="0"><code data-lang="typescript">// AAD: ata el cifrado a su dueño y su proyecto. Copiarlo a otra fila
+// hace fallar el descifrado, aunque se tenga acceso directo a la base.
+export function credentialAad(ownerId: string, projectId: string): string {
+  return `taller-freelancer:credential:v1:${ownerId}:${projectId}`;
+}
 
-              </a>
-            </li>
+export function encrypt(plaintext: string, aad: string, { version, key }: Key): Encrypted {
+  const iv = randomBytes(IV_BYTES);
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  cipher.setAAD(Buffer.from(aad, 'utf8'));
+  const ciphertext = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  return { ciphertext, iv, tag: cipher.getAuthTag(), keyVersion: version };
+}</code></pre>
+            </div>
 
-            <li class="blog-post-item">
-              <a href="#">
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Resultados</h4>
+              <ul class="case-list">
+                <li>En producción en tallerfreelance.com.</li>
+                <li>Tests unitarios, de integración contra la base real y e2e en desktop y mobile, en cada PR.</li>
+                <li>Accesibilidad WCAG 2.2 AA verificada con axe y Lighthouse 100 en accesibilidad.</li>
+                <li>Content Security Policy con nonce por pedido, sin scripts inline.</li>
+              </ul>
+            </div>
 
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.jpg" alt="[TÍTULO ARTÍCULO 2]" loading="lazy">
-                </figure>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Lo que aprendí</h4>
+              <p class="case-text">Los e2e contra el build de producción encontraron un error que no aparecía en desarrollo: cambiar de pestaña a veces no hacía nada. Lo aislé repitiendo cada variante muchas veces, porque con un fallo del 50 % una pasada sola no prueba nada, y dejé un test que impide reintroducirlo.</p>
+            </div>
 
-                <div class="blog-content">
+          </section>
 
-                  <div class="blog-meta">
-                    <p class="blog-category">[CATEGORÍA]</p>
+          <section class="case-study">
 
-                    <span class="dot"></span>
+            <figure class="case-cover">
+              <img src="./assets/images/project-colegio-agb.jpg" alt="Portada de la web del colegio I.E.P. Almirante Guillermo Brown" loading="lazy">
+            </figure>
 
-                    <time datetime="">[FECHA]</time>
-                  </div>
+            <header class="case-header">
+              <h3 class="h3 case-title">Web del Colegio Almirante Guillermo Brown</h3>
+              <p class="case-meta">Sitio institucional · Cliente freelance · 2026</p>
+              <ul class="case-stack"><li>Astro</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Sanity</li><li>Vercel</li></ul>
+              <div class="case-links"><a href="https://landing-colegio-agb.vercel.app/" class="case-link" target="_blank" rel="noopener"><ion-icon name="open-outline"></ion-icon><span>Ver sitio</span></a></div>
+            </header>
 
-                  <h3 class="h3 blog-item-title">[TÍTULO ARTÍCULO 2]</h3>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Problema</h4>
+              <p class="case-text">Un colegio de primaria y secundaria en Villa El Salvador necesitaba una web institucional para los padres de familia, y poder publicar comunicados y eventos sin depender de un desarrollador.</p>
+            </div>
 
-                  <p class="blog-text">
-                    [RESUMEN ARTÍCULO]
-                  </p>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Solución</h4>
+              <ul class="case-list">
+                <li>Porté un diseño ya terminado a código sin rediseñarlo, con sus tokens de color, tipografía y animaciones.</li>
+                <li>Página generada como estática para que cargue rápido y posicione bien.</li>
+                <li>React solo donde hace falta interacción: carrusel de portada, modal de comunicados y menú móvil.</li>
+                <li>Comunicados y eventos administrados por el colegio desde Sanity.</li>
+              </ul>
+            </div>
 
-                </div>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Arquitectura</h4>
+              <ul class="case-list">
+                <li><strong>Sitio:</strong> Astro con salida estática y 3 islas React.</li>
+                <li><strong>Estilos:</strong> Tailwind CSS tomando los valores de los tokens del design system.</li>
+                <li><strong>Contenido:</strong> una capa de contenido entre los componentes y Sanity.</li>
+                <li><strong>Despliegue:</strong> Vercel conectado al repositorio.</li>
+              </ul>
+            </div>
 
-              </a>
-            </li>
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Decisión técnica: una capa entre los componentes y el CMS</h4>
+              <p class="case-text">La primera versión usó datos locales con la misma firma asíncrona. Conectar Sanity después fue cambiar solo esta función.</p>
+              <pre class="case-code" tabindex="0"><code data-lang="typescript">// Los componentes solo llaman a esta función: no saben de dónde sale el contenido.
+// Pasar de datos locales a Sanity fue cambiar esta capa, sin tocar componentes.
+export async function getComunicadoActivo(): Promise&lt;Comunicado | null&gt; {
+  const doc = await client.fetch&lt;ComunicadoDoc | null&gt;(
+    `*[_type == "comunicado" &amp;&amp; activo == true] | order(_updatedAt desc) [0] {
+      titulo, cuerpo, fechaInicio, fechaRetorno,
+      "imagen": imagen.asset-&gt;url, activo
+    }`
+  );
+  if (!doc) return null;
+  return {
+    ...doc,
+    fechaInicio: doc.fechaInicio ? formatFechaEs(doc.fechaInicio) : undefined,
+    fechaRetorno: doc.fechaRetorno ? formatFechaEs(doc.fechaRetorno) : undefined,
+  };
+}</code></pre>
+            </div>
 
-            <li class="blog-post-item">
-              <a href="#">
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Resultados</h4>
+              <ul class="case-list">
+                <li>Sitio publicado en Vercel.</li>
+                <li>Medí el contraste de la paleta del diseño (por ejemplo, el celeste sobre blanco da 2.94:1, debajo del 4.5:1 que pide WCAG AA) y lo documenté para decidirlo con el cliente.</li>
+                <li>El código es privado por ser de un cliente.</li>
+              </ul>
+            </div>
 
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="[TÍTULO ARTÍCULO 3]" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">[CATEGORÍA]</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="">[FECHA]</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">[TÍTULO ARTÍCULO 3]</h3>
-
-                  <p class="blog-text">
-                    [RESUMEN ARTÍCULO]
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="[TÍTULO ARTÍCULO 4]" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">[CATEGORÍA]</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="">[FECHA]</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">[TÍTULO ARTÍCULO 4]</h3>
-
-                  <p class="blog-text">
-                    [RESUMEN ARTÍCULO]
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-5.jpg" alt="[TÍTULO ARTÍCULO 5]" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">[CATEGORÍA]</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="">[FECHA]</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">[TÍTULO ARTÍCULO 5]</h3>
-
-                  <p class="blog-text">
-                    [RESUMEN ARTÍCULO]
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-6.jpg" alt="[TÍTULO ARTÍCULO 6]" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">[CATEGORÍA]</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="">[FECHA]</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">[TÍTULO ARTÍCULO 6]</h3>
-
-                  <p class="blog-text">
-                    [RESUMEN ARTÍCULO]
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
+          </section>
 
       </article>
 
