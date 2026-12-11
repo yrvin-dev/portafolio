@@ -15,7 +15,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/style.css?v=2">
 
   <!--
     - google font link
@@ -176,15 +176,15 @@
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Currículum</button>
-          </li>
-
-          <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Portafolio</button>
           </li>
 
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Casos</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Currículum</button>
           </li>
 
           <li class="navbar-item">
@@ -497,194 +497,6 @@
 
 
       <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="currículum">
-
-        <header>
-          <h2 class="h2 article-title">Currículum</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Educación</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Universidad Tecnológica del Perú (UTP)</h4>
-
-              <span>2022 — Actualidad</span>
-
-              <p class="timeline-text">
-                Ingeniería de Sistemas, cursando el 8.º ciclo.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Certificaciones en HTML, CSS y JavaScript</h4>
-
-              <span>2025</span>
-
-              <p class="timeline-text">
-                Cursos de desarrollo web en la Universidad Tecnológica del Perú: maquetación semántica con HTML,
-                estilos y diseño responsive con CSS, y programación del lado del cliente con JavaScript.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experiencia</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Desarrollador web freelance</h4>
-
-              <span>Enero 2026 — Actualidad</span>
-
-              <p class="timeline-text">
-                Desarrollo de proyectos de punta a punta: un sistema de gestión documental con control de acceso por
-                roles, una web para una clínica dental con reserva de citas, una tienda e-commerce con pasarela de pagos
-                y sitios institucionales para colegios.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Desarrollador frontend junior (prácticas) — Monki</h4>
-
-              <span>Marzo 2025 — Octubre 2025</span>
-
-              <p class="timeline-text">
-                Prácticas en una empresa de desarrollo de software, como desarrollador frontend junior y con tareas
-                de backend.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Mis habilidades</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Java</h5>
-                <data value="75">75%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 75%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Spring Boot</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">MySQL</h5>
-                <data value="75">75%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 75%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">HTML, CSS y JavaScript</h5>
-                <data value="85">85%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 85%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">React / Astro / Tailwind CSS</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">AWS / Azure</h5>
-                <data value="35">35%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 35%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
         - #PORTFOLIO
       -->
 
@@ -970,6 +782,194 @@ export async function getComunicadoActivo(): Promise&lt;Comunicado | null&gt; {
             </div>
 
           </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="currículum">
+
+        <header>
+          <h2 class="h2 article-title">Currículum</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Educación</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Universidad Tecnológica del Perú (UTP)</h4>
+
+              <span>2022 — Actualidad</span>
+
+              <p class="timeline-text">
+                Ingeniería de Sistemas, cursando el 8.º ciclo.
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Certificaciones en HTML, CSS y JavaScript</h4>
+
+              <span>2025</span>
+
+              <p class="timeline-text">
+                Cursos de desarrollo web en la Universidad Tecnológica del Perú: maquetación semántica con HTML,
+                estilos y diseño responsive con CSS, y programación del lado del cliente con JavaScript.
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Experiencia</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Desarrollador web freelance</h4>
+
+              <span>Enero 2026 — Actualidad</span>
+
+              <p class="timeline-text">
+                Desarrollo de proyectos de punta a punta: un sistema de gestión documental con control de acceso por
+                roles, una web para una clínica dental con reserva de citas, una tienda e-commerce con pasarela de pagos
+                y sitios institucionales para colegios.
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Desarrollador frontend junior (prácticas) — Monki</h4>
+
+              <span>Marzo 2025 — Octubre 2025</span>
+
+              <p class="timeline-text">
+                Prácticas en una empresa de desarrollo de software, como desarrollador frontend junior y con tareas
+                de backend.
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="skill">
+
+          <h3 class="h3 skills-title">Mis habilidades</h3>
+
+          <ul class="skills-list content-card">
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">Java</h5>
+                <data value="75">75%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 75%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">Spring Boot</h5>
+                <data value="70">70%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 70%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">MySQL</h5>
+                <data value="75">75%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 75%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">HTML, CSS y JavaScript</h5>
+                <data value="85">85%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 85%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">React / Astro / Tailwind CSS</h5>
+                <data value="70">70%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 70%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">AWS / Azure</h5>
+                <data value="35">35%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 35%;"></div>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </section>
 
       </article>
 
