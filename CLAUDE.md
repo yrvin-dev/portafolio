@@ -26,5 +26,4 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 - **Cache busting:** `index.html` links the stylesheet as `style.css?v=N`. Bump `N` whenever `style.css` changes, or browsers keep serving the cached old file (this already happened with `python3 -m http.server`, which sends no `Cache-Control`).
 - **Skills** (Currículum, "Mis habilidades") is a plain list without percentages: each `.skills-item` has a Simple Icons logo (CC0) from `assets/images/skills/`, recolored to gray with `fill="#c4c4c4"` on the `<svg>`. New logos: download from `cdn.jsdelivr.net/npm/simple-icons@latest/icons/<slug>.svg` and add the same fill.
 - **CV:** the sidebar "Descargar CV" button links to `assets/cv/Yrvin-Arana-CV.pdf`, currently a sample CV; replace the file with the same name.
-- `index.txt` is the template's original plain-text copy dump (English, now outdated). It is not loaded by the site.
 - `website-demo-image/` holds README screenshots only.
