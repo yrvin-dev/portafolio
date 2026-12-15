@@ -890,6 +890,22 @@ main {
   flex-shrink: 0;
 }
 
+.skills-groups {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+}
+
+.skills-groups .skills-list { padding: 0; }
+
+.skills-group-title {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+  text-transform: none;
+  margin-bottom: 10px;
+}
+
 
 
 
@@ -1304,6 +1320,30 @@ textarea.form-input::-webkit-resizer { display: none; }
 .form-btn:disabled:hover { background: var(--border-gradient-onyx); }
 
 .form-btn:disabled:hover::before { background: var(--bg-gradient-jet); }
+
+
+
+
+
+/*-----------------------------------*\
+  #FOOTER
+\*-----------------------------------*/
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 25px 0 10px;
+}
+
+.site-footer .social-list { padding: 0; justify-content: center; }
+
+.site-footer-text {
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+  font-weight: var(--fw-300);
+}
 
 
 
