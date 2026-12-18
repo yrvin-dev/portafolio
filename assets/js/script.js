@@ -115,22 +115,36 @@ for (let i = 0; i < filterBtn.length; i++) {
 
 
 
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
+// copy email button
+const copyEmailBtn = document.querySelector("[data-copy-email]");
 
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
+if (copyEmailBtn) {
+  const copyLabel = copyEmailBtn.querySelector("[data-copy-label]");
+  const defaultLabel = copyLabel.textContent;
+  let resetTimer;
 
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
+  const copyText = async function (text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // fallback for browsers without the Clipboard API (or without permission)
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand("copy");
+      helper.remove();
     }
+  };
 
+  copyEmailBtn.addEventListener("click", async function () {
+    await copyText(this.dataset.copyEmail);
+    copyLabel.textContent = "¡Correo copiado!";
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () { copyLabel.textContent = defaultLabel; }, 2000);
   });
 }
 

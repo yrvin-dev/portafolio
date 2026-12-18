@@ -2,6 +2,8 @@
 
 Portafolio personal de **Yrvin Arana**, desarrollador Full Stack en Lima, Perú. Reúne mi perfil, los proyectos que construí, casos de estudio con las decisiones técnicas de cada uno, mi currículum y un formulario de contacto.
 
+**En línea:** [yrvin-arana.vercel.app](https://yrvin-arana.vercel.app/)
+
 ![Portafolio en escritorio: sección Sobre mí con la barra lateral de contacto](./website-demo-image/desktop.png)
 
 | Casos de estudio                                                                                     | Mobile                                                                                     |
