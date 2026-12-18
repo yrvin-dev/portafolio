@@ -342,7 +342,10 @@ main {
   aspect-ratio: 1;
   height: auto;
   object-fit: cover;
+  transition: transform 0.3s ease;
 }
+
+.sidebar:hover .avatar-box img { transform: scale(1.05); }
 
 .info-content .name {
   color: var(--white-2);
@@ -1292,6 +1295,81 @@ main {
 
 
 /*-----------------------------------*\
+  #SNACKBAR
+\*-----------------------------------*/
+
+.snackbar {
+  position: fixed;
+  left: 15px;
+  right: 15px;
+  bottom: 90px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--border-gradient-onyx);
+  border: 1px solid var(--orange-yellow-crayola);
+  border-radius: 12px;
+  box-shadow: var(--shadow-3);
+  z-index: 20;
+}
+
+.snackbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.snackbar[hidden] { display: none; }
+
+.snackbar.show { animation: snackbarSlideUp 0.3s ease forwards; }
+
+.snackbar-icon {
+  color: var(--orange-yellow-crayola);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.snackbar-message {
+  color: var(--white-2);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  flex-grow: 1;
+  word-break: break-word;
+}
+
+.snackbar-close {
+  color: var(--light-gray-70);
+  font-size: 18px;
+  transition: var(--transition-1);
+}
+
+.snackbar-close:hover,
+.snackbar-close:focus-visible { color: var(--white-1); }
+
+@keyframes snackbarSlideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes snackbarSlideIn {
+  0% { transform: translateX(100px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snackbar.show { animation: none; }
+  .avatar-box img { transition: none; }
+}
+
+
+
+
+
+/*-----------------------------------*\
   #RESPONSIVE
 \*-----------------------------------*/
 
@@ -1700,6 +1778,21 @@ main {
  */
 
 @media (min-width: 1024px) {
+
+  /**
+   * SNACKBAR
+   */
+
+  .snackbar {
+    left: auto;
+    right: 30px;
+    bottom: 30px;
+    min-width: 320px;
+    max-width: 420px;
+  }
+
+  .snackbar.show { animation-name: snackbarSlideIn; }
+
 
   /**
    * CUSTOM PROPERTY

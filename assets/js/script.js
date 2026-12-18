@@ -115,36 +115,57 @@ for (let i = 0; i < filterBtn.length; i++) {
 
 
 
+// snackbar (aviso flotante)
+const snackbar = document.querySelector("[data-snackbar]");
+const snackbarMessage = document.querySelector("[data-snackbar-message]");
+const snackbarClose = document.querySelector("[data-snackbar-close]");
+let snackbarTimer;
+
+const hideSnackbar = function () {
+  clearTimeout(snackbarTimer);
+  snackbar.classList.remove("show");
+  snackbar.hidden = true;
+};
+
+const showSnackbar = function (message) {
+  clearTimeout(snackbarTimer);
+  snackbarMessage.textContent = message;
+  snackbar.hidden = false;
+  // reiniciar la animación si ya estaba visible
+  snackbar.classList.remove("show");
+  void snackbar.offsetWidth;
+  snackbar.classList.add("show");
+  snackbarTimer = setTimeout(hideSnackbar, 2500);
+};
+
+if (snackbarClose) snackbarClose.addEventListener("click", hideSnackbar);
+
+
+
 // copy email button
 const copyEmailBtn = document.querySelector("[data-copy-email]");
 
+const copyText = async function (text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // fallback for browsers without the Clipboard API (or without permission)
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
+  }
+};
+
 if (copyEmailBtn) {
-  const copyLabel = copyEmailBtn.querySelector("[data-copy-label]");
-  const defaultLabel = copyLabel.textContent;
-  let resetTimer;
-
-  const copyText = async function (text) {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // fallback for browsers without the Clipboard API (or without permission)
-      const helper = document.createElement("textarea");
-      helper.value = text;
-      helper.setAttribute("readonly", "");
-      helper.style.position = "fixed";
-      helper.style.opacity = "0";
-      document.body.appendChild(helper);
-      helper.select();
-      document.execCommand("copy");
-      helper.remove();
-    }
-  };
-
   copyEmailBtn.addEventListener("click", async function () {
     await copyText(this.dataset.copyEmail);
-    copyLabel.textContent = "¡Correo copiado!";
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(function () { copyLabel.textContent = defaultLabel; }, 2000);
+    showSnackbar("Correo copiado: " + this.dataset.copyEmail);
   });
 }
 
