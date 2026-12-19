@@ -866,12 +866,64 @@ main {
 
 .skills-title { margin-bottom: 20px; }
 
-.skills-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 10px;
-  padding: 20px;
+.skills-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 0;
+  overflow: hidden;
   cursor: default;
+}
+
+.skills-marquee-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: skillsMarquee 30s linear infinite;
+  will-change: transform;
+}
+
+/* margen en vez de gap: así las dos mitades miden lo mismo y el bucle no salta */
+.skills-marquee-track .skills-item { margin-right: 12px; flex-shrink: 0; white-space: nowrap; }
+
+.skills-marquee-row:nth-child(2) .skills-marquee-track {
+  animation-direction: reverse;
+  animation-duration: 35s;
+}
+
+.skills-marquee-row:nth-child(3) .skills-marquee-track { animation-duration: 25s; }
+
+.skills-marquee-row:hover .skills-marquee-track,
+.skills-marquee-row:focus-within .skills-marquee-track { animation-play-state: paused; }
+
+@keyframes skillsMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee { padding: 20px; }
+
+  .skills-marquee-row {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .skills-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skills-marquee-track .skills-item { margin-right: 0; }
+
+  .skills-marquee-track .skills-item[aria-hidden="true"] { display: none; }
 }
 
 .skills-item {
