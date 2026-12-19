@@ -79,7 +79,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=8">
+  <link rel="stylesheet" href="./assets/css/style.css?v=9">
 
   <!--
     - google font link
@@ -634,7 +634,7 @@
           <ul class="project-list">
 
             <li class="project-item  active" data-filter-item data-category="aplicaciones">
-              <a href="https://tallerfreelance.com/" target="_blank" rel="noopener">
+              <div class="project-card">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -644,15 +644,31 @@
                   <img src="./assets/images/project-taller-freelancer.webp" alt="Taller Freelancer: inicio del dashboard con entregas próximas, dominios por vencer y pagos pendientes" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">Taller Freelancer</h3>
+                <h3 class="project-title">
+                  <button class="project-open" type="button" data-project-open="taller" aria-haspopup="dialog">Taller Freelancer</button>
+                </h3>
 
                 <p class="project-category">Aplicaciones</p>
 
-              </a>
+                <p class="project-description">Dashboard para freelancers: proyectos, clientes, pagos, vencimientos y credenciales cifradas.</p>
+
+                <ul class="project-tech" aria-label="Tecnologías"><li class="project-tech-tag">Next.js</li><li class="project-tech-tag">Supabase</li><li class="project-tech-tag">TypeScript</li><li class="project-tech-tag">Tailwind CSS</li></ul>
+
+              </div>
+
+              <template data-project-detail="taller">
+                <figure class="side-sheet-img"><img src="./assets/images/project-taller-freelancer.webp" alt="Taller Freelancer: inicio del dashboard con entregas próximas, dominios por vencer y pagos pendientes"></figure>
+                <p class="side-sheet-meta">Aplicación web · Proyecto propio · 2026</p>
+                <h3 class="h3 side-sheet-title" id="side-sheet-title">Taller Freelancer</h3>
+                <p class="side-sheet-text">Aplicación web para que un freelancer organice cada proyecto en un solo lugar: datos del cliente, accesos, pagos, entregas y vencimientos de dominio y hosting. Tiene login con Google, cada usuario ve solo sus datos gracias a RLS en PostgreSQL, y las contraseñas de los clientes se guardan cifradas con AES-256-GCM.</p>
+                <h4 class="h5 side-sheet-subtitle">Tecnologías</h4>
+                <ul class="project-tech"><li class="project-tech-tag">Next.js 15</li><li class="project-tech-tag">React 19</li><li class="project-tech-tag">TypeScript</li><li class="project-tech-tag">Supabase</li><li class="project-tech-tag">PostgreSQL</li><li class="project-tech-tag">Zod</li><li class="project-tech-tag">Tailwind CSS</li><li class="project-tech-tag">Vitest</li><li class="project-tech-tag">Playwright</li><li class="project-tech-tag">Vercel</li></ul>
+                <div class="side-sheet-links"><a href="https://tallerfreelance.com/" class="case-link" target="_blank" rel="noopener"><ion-icon name="open-outline"></ion-icon><span>Ver demo</span></a><a href="https://github.com/yrvin-dev/taller-freelancer" class="case-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon><span>Ver código</span></a><button type="button" class="case-link" data-case-open="caso-taller"><ion-icon name="document-text-outline"></ion-icon><span>Ver caso de estudio</span></button></div>
+              </template>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="desarrollo web">
-              <a href="https://landing-colegio-agb.vercel.app/" target="_blank" rel="noopener">
+              <div class="project-card">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -662,11 +678,27 @@
                   <img src="./assets/images/project-colegio-agb.jpg" alt="Landing del colegio I.E.P. Almirante Guillermo Brown" loading="lazy">
                 </figure>
 
-                <h3 class="project-title">Colegio Almirante Guillermo Brown</h3>
+                <h3 class="project-title">
+                  <button class="project-open" type="button" data-project-open="agb" aria-haspopup="dialog">Colegio Almirante Guillermo Brown</button>
+                </h3>
 
                 <p class="project-category">Desarrollo web</p>
 
-              </a>
+                <p class="project-description">Web institucional de un colegio, con comunicados y eventos que el propio colegio publica desde un CMS.</p>
+
+                <ul class="project-tech" aria-label="Tecnologías"><li class="project-tech-tag">Astro</li><li class="project-tech-tag">React</li><li class="project-tech-tag">Tailwind CSS</li><li class="project-tech-tag">Sanity</li></ul>
+
+              </div>
+
+              <template data-project-detail="agb">
+                <figure class="side-sheet-img"><img src="./assets/images/project-colegio-agb.jpg" alt="Landing del colegio I.E.P. Almirante Guillermo Brown"></figure>
+                <p class="side-sheet-meta">Sitio institucional · Cliente freelance · 2026</p>
+                <h3 class="h3 side-sheet-title" id="side-sheet-title">Colegio Almirante Guillermo Brown</h3>
+                <p class="side-sheet-text">Web institucional para un colegio de primaria y secundaria en Villa El Salvador. Porté un diseño ya terminado a Astro, con islas de React solo donde hay interacción, y el colegio publica sus comunicados y eventos desde Sanity sin depender de un desarrollador.</p>
+                <h4 class="h5 side-sheet-subtitle">Tecnologías</h4>
+                <ul class="project-tech"><li class="project-tech-tag">Astro</li><li class="project-tech-tag">React</li><li class="project-tech-tag">TypeScript</li><li class="project-tech-tag">Tailwind CSS</li><li class="project-tech-tag">Sanity</li><li class="project-tech-tag">Vercel</li></ul>
+                <div class="side-sheet-links"><a href="https://landing-colegio-agb.vercel.app/" class="case-link" target="_blank" rel="noopener"><ion-icon name="open-outline"></ion-icon><span>Ver sitio</span></a><button type="button" class="case-link" data-case-open="caso-agb"><ion-icon name="document-text-outline"></ion-icon><span>Ver caso de estudio</span></button></div>
+              </template>
             </li>
 
           </ul>
@@ -694,7 +726,7 @@
           resultados.
         </p>
 
-          <section class="case-study">
+          <section class="case-study" id="caso-taller" tabindex="-1">
 
             <figure class="case-cover">
               <img src="./assets/images/project-taller-freelancer.webp" alt="Inicio de Taller Freelancer con entregas próximas, dominios por vencer y pagos pendientes" loading="lazy">
@@ -782,7 +814,7 @@ export function encrypt(plaintext: string, aad: string, { version, key }: Key): 
 
           </section>
 
-          <section class="case-study">
+          <section class="case-study" id="caso-agb" tabindex="-1">
 
             <figure class="case-cover">
               <img src="./assets/images/project-colegio-agb.jpg" alt="Portada de la web del colegio I.E.P. Almirante Guillermo Brown" loading="lazy">
@@ -1281,6 +1313,19 @@ export async function getComunicadoActivo(): Promise&lt;Comunicado | null&gt; {
   <!--
     - snackbar (aviso flotante)
   -->
+  <!--
+    - #SIDE SHEET (detalle de proyecto; el contenido sale de <template data-project-detail>)
+  -->
+
+  <div class="side-sheet-overlay" data-sheet-overlay></div>
+
+  <aside class="side-sheet" role="dialog" aria-modal="true" aria-labelledby="side-sheet-title" data-side-sheet>
+    <button class="side-sheet-close" type="button" aria-label="Cerrar detalle del proyecto" data-sheet-close>
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+    <div class="side-sheet-body" data-sheet-body></div>
+  </aside>
+
   <div class="snackbar" role="status" aria-live="polite" data-snackbar hidden>
     <ion-icon name="checkmark-circle" class="snackbar-icon" aria-hidden="true"></ion-icon>
     <p class="snackbar-message" data-snackbar-message></p>
@@ -1292,7 +1337,7 @@ export async function getComunicadoActivo(): Promise&lt;Comunicado | null&gt; {
   <!--
     - custom js link
   -->
-  <script src="./assets/js/script.js?v=3"></script>
+  <script src="./assets/js/script.js?v=4"></script>
 
   <!--
     - ionicon link

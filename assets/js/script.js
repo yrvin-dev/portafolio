@@ -192,3 +192,70 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
   });
 }
+
+
+
+// project side sheet: the detail comes from the card's <template data-project-detail>
+const sideSheet = document.querySelector("[data-side-sheet]");
+const sheetOverlay = document.querySelector("[data-sheet-overlay]");
+const sheetBody = document.querySelector("[data-sheet-body]");
+const sheetCloseBtn = document.querySelector("[data-sheet-close]");
+let sheetTrigger = null;
+
+const openSheet = function (key, trigger) {
+  const tpl = document.querySelector('[data-project-detail="' + key + '"]');
+  if (!tpl) return;
+  sheetBody.replaceChildren(tpl.content.cloneNode(true));
+  sideSheet.scrollTop = 0;
+  sideSheet.classList.add("active");
+  sheetOverlay.classList.add("active");
+  document.body.classList.add("sheet-open");
+  sheetTrigger = trigger;
+  // the sheet was visibility:hidden and the browser may need a frame or two
+  // before the button can take focus, so retry for a few frames
+  let tries = 0;
+  const focusClose = function () {
+    sheetCloseBtn.focus();
+    if (document.activeElement !== sheetCloseBtn && ++tries < 10) requestAnimationFrame(focusClose);
+  }
+  focusClose();
+}
+
+const closeSheet = function (restoreFocus) {
+  if (!sideSheet.classList.contains("active")) return;
+  sideSheet.classList.remove("active");
+  sheetOverlay.classList.remove("active");
+  document.body.classList.remove("sheet-open");
+  if (restoreFocus !== false && sheetTrigger) sheetTrigger.focus();
+}
+
+document.querySelectorAll("[data-project-open]").forEach(function (btn) {
+  btn.addEventListener("click", function () { openSheet(this.dataset.projectOpen, this); });
+});
+
+sheetCloseBtn.addEventListener("click", closeSheet);
+sheetOverlay.addEventListener("click", closeSheet);
+
+document.addEventListener("keydown", function (event) {
+  if (!sideSheet.classList.contains("active")) return;
+  if (event.key === "Escape") { closeSheet(); return; }
+  if (event.key !== "Tab") return;
+  // keep keyboard focus inside the open sheet
+  const focusables = sideSheet.querySelectorAll("a[href], button");
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+
+// "Ver caso de estudio": go to the Casos page and scroll to that case
+sheetBody.addEventListener("click", function (event) {
+  const caseBtn = event.target.closest("[data-case-open]");
+  if (!caseBtn) return;
+  closeSheet(false);
+  for (let i = 0; i < navigationLinks.length; i++) {
+    if (navigationLinks[i].innerHTML.toLowerCase() === "casos") navigationLinks[i].click();
+  }
+  const target = document.getElementById(caseBtn.dataset.caseOpen);
+  if (target) { target.scrollIntoView(); target.focus({ preventScroll: true }); }
+});
