@@ -259,3 +259,22 @@ sheetBody.addEventListener("click", function (event) {
   const target = document.getElementById(caseBtn.dataset.caseOpen);
   if (target) { target.scrollIntoView(); target.focus({ preventScroll: true }); }
 });
+
+
+
+// contact map: Google Maps only loads after the visitor asks for it
+const mapLoadBtn = document.querySelector("[data-map-load]");
+
+if (mapLoadBtn) {
+  mapLoadBtn.addEventListener("click", function () {
+    const iframe = document.createElement("iframe");
+    iframe.src = this.dataset.mapSrc;
+    iframe.title = "Mapa de Lima, Perú";
+    iframe.width = "400";
+    iframe.height = "300";
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+    this.replaceWith(iframe);
+    iframe.focus();
+  });
+}

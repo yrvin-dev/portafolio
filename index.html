@@ -79,7 +79,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=10">
+  <link rel="stylesheet" href="./assets/css/style.css?v=11">
 
   <!--
     - google font link
@@ -1312,11 +1312,20 @@ export async function getComunicadoActivo(): Promise&lt;Comunicado | null&gt; {
 
         <section class="mapbox" data-mapbox>
           <figure>
-            <iframe
-              src="https://www.google.com/maps?q=Lima,+Per%C3%BA&output=embed"
-              width="400" height="300" loading="lazy" title="Mapa de Lima, Perú"></iframe>
+            <!-- Google Maps solo se carga al pulsar: script.js cambia este botón por el iframe -->
+            <button class="map-preview" type="button" data-map-load
+              data-map-src="https://www.google.com/maps?q=Lima,+Per%C3%BA&output=embed">
+              <span class="map-preview-pin"><ion-icon name="location" aria-hidden="true"></ion-icon></span>
+              <span class="map-preview-place">Lima, Perú</span>
+              <span class="map-preview-cta">Ver mapa</span>
+            </button>
           </figure>
         </section>
+
+        <a class="map-external" href="https://www.google.com/maps/search/?api=1&amp;query=Lima%2C+Per%C3%BA" target="_blank" rel="noopener">
+          <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+          <span>Abrir en Google Maps</span>
+        </a>
 
         <section class="contact-direct">
 
@@ -1382,7 +1391,7 @@ export async function getComunicadoActivo(): Promise&lt;Comunicado | null&gt; {
   <!--
     - custom js link
   -->
-  <script src="./assets/js/script.js?v=4"></script>
+  <script src="./assets/js/script.js?v=5"></script>
 
   <!--
     - ionicon link
