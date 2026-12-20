@@ -743,6 +743,40 @@
               </template>
             </li>
 
+            <li class="project-item  active" data-filter-item data-category="desarrollo web">
+              <div class="project-card">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-landing-servicios.webp" alt="Landing para agencias: portada con el título Creamos tu presencia digital y la sección de servicios" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">
+                  <button class="project-open" type="button" data-project-open="landing" aria-haspopup="dialog">Landing editable para agencias</button>
+                </h3>
+
+                <p class="project-category">Desarrollo web</p>
+
+                <p class="project-description">Landing para agencias donde el cliente edita portada, servicios, testimonios y clientes desde un CMS.</p>
+
+                <ul class="project-tech" aria-label="Tecnologías"><li class="project-tech-tag">Astro</li><li class="project-tech-tag">React</li><li class="project-tech-tag">Tailwind CSS</li><li class="project-tech-tag">Strapi</li></ul>
+
+              </div>
+
+              <template data-project-detail="landing">
+                <figure class="side-sheet-img"><img src="./assets/images/project-landing-servicios.webp" alt="Landing para agencias: portada con el título Creamos tu presencia digital y la sección de servicios"></figure>
+                <p class="side-sheet-meta">Landing con CMS · Proyecto propio · 2026</p>
+                <h3 class="h3 side-sheet-title" id="side-sheet-title">Landing editable para agencias</h3>
+                <p class="side-sheet-text">Landing para agencias en la que todo el contenido vive en Strapi, así el cliente actualiza portada, servicios, testimonios y clientes sin tocar código. Astro arma la página y React solo se usa en el menú, el carrusel de testimonios y el formulario, que guarda cada mensaje en Strapi. Los textos de la demo son de ejemplo.</p>
+                <h4 class="h5 side-sheet-subtitle">Tecnologías</h4>
+                <ul class="project-tech"><li class="project-tech-tag">Astro</li><li class="project-tech-tag">React</li><li class="project-tech-tag">Tailwind CSS</li><li class="project-tech-tag">Strapi 5</li><li class="project-tech-tag">PostgreSQL</li><li class="project-tech-tag">Vercel</li><li class="project-tech-tag">Railway</li></ul>
+                <div class="side-sheet-links"><a href="https://landing-servicios-sage.vercel.app/" class="case-link" target="_blank" rel="noopener"><ion-icon name="open-outline"></ion-icon><span>Ver demo</span></a><a href="https://github.com/yrvin-dev/landing-servicios" class="case-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon><span>Ver código</span></a><button type="button" class="case-link" data-case-open="caso-landing"><ion-icon name="document-text-outline"></ion-icon><span>Ver caso de estudio</span></button></div>
+              </template>
+            </li>
+
           </ul>
 
         </section>
@@ -921,6 +955,68 @@ export async function getComunicadoActivo(): Promise&lt;Comunicado | null&gt; {
                 <li>Sitio publicado en Vercel.</li>
                 <li>Medí el contraste de la paleta del diseño (por ejemplo, el celeste sobre blanco da 2.94:1, debajo del 4.5:1 que pide WCAG AA) y lo documenté para decidirlo con el cliente.</li>
                 <li>El código es privado por ser de un cliente.</li>
+              </ul>
+            </div>
+
+          </section>
+
+          <section class="case-study" id="caso-landing" tabindex="-1">
+
+            <figure class="case-cover">
+              <img src="./assets/images/project-landing-servicios.webp" alt="Portada de la landing para agencias con el título Creamos tu presencia digital" loading="lazy">
+            </figure>
+
+            <header class="case-header">
+              <h3 class="h3 case-title">Landing editable para agencias</h3>
+              <p class="case-meta">Landing con CMS · Proyecto propio · 2026</p>
+              <ul class="case-stack"><li>Astro</li><li>React</li><li>Tailwind CSS</li><li>Strapi 5</li><li>PostgreSQL</li><li>Vercel</li><li>Railway</li></ul>
+              <div class="case-links"><a href="https://landing-servicios-sage.vercel.app/" class="case-link" target="_blank" rel="noopener"><ion-icon name="open-outline"></ion-icon><span>Ver demo</span></a><a href="https://github.com/yrvin-dev/landing-servicios" class="case-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon><span>Ver código</span></a></div>
+            </header>
+
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Problema</h4>
+              <p class="case-text">Una agencia necesita una landing que su cliente pueda actualizar solo: textos de portada, servicios, testimonios y clientes, sin pedir cambios al desarrollador cada vez.</p>
+            </div>
+
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Solución</h4>
+              <ul class="case-list">
+                <li>Todo el contenido vive en Strapi: portada, servicios, testimonios y clientes son tipos de contenido editables desde el panel.</li>
+                <li>Astro arma la página con ese contenido y React solo se usa donde hay interacción: menú, carrusel de testimonios y formulario.</li>
+                <li>El formulario de contacto guarda cada mensaje en Strapi, con un campo para marcarlo como leído.</li>
+              </ul>
+            </div>
+
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Arquitectura</h4>
+              <ul class="case-list">
+                <li><strong>Frontend:</strong> Astro con islas React y Tailwind CSS v4, desplegado en Vercel.</li>
+                <li><strong>Backend:</strong> Strapi 5 en Railway, con SQLite en local y PostgreSQL en producción.</li>
+                <li><strong>Seguridad:</strong> CORS de Strapi limitado al dominio del frontend y a localhost.</li>
+              </ul>
+            </div>
+
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Decisión técnica: pedir todo el contenido en paralelo</h4>
+              <p class="case-text">La página necesita cuatro colecciones del CMS. Pedirlas con Promise.all evita esperar una respuesta tras otra al generar la página.</p>
+              <pre class="case-code" tabindex="0"><code data-lang="javascript">const STRAPI_URL = import.meta.env.PUBLIC_STRAPI_URL || 'http://localhost:1337';
+
+const [resHero, resServicios, resTestimonios, resClientes] = await Promise.all([
+  fetch(`${STRAPI_URL}/api/hero`),
+  fetch(`${STRAPI_URL}/api/servicios`),
+  fetch(`${STRAPI_URL}/api/testimonios`),
+  fetch(`${STRAPI_URL}/api/clientes`)
+])
+
+const { data: hero } = await resHero.json()
+const { data: servicios } = await resServicios.json()</code></pre>
+            </div>
+
+            <div class="case-block">
+              <h4 class="h4 case-block-title">Resultados</h4>
+              <ul class="case-list">
+                <li>Demo publicada en Vercel y código abierto en GitHub.</li>
+                <li>Los textos, testimonios y clientes de la demo son de ejemplo, para mostrar cómo se ve con contenido cargado.</li>
               </ul>
             </div>
 
