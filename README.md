@@ -1,6 +1,6 @@
-# Portafolio · Yrvin Arana
+# Portafolio · Yrvins Arana
 
-Portafolio personal de **Yrvin Arana**, desarrollador Full Stack en Lima, Perú. Reúne mi perfil, los proyectos que construí, casos de estudio con las decisiones técnicas de cada uno, mi currículum y un formulario de contacto.
+Portafolio personal de **Yrvins Arana**, desarrollador Full Stack en Lima, Perú. Reúne mi perfil, los proyectos que construí, casos de estudio con las decisiones técnicas de cada uno, mi currículum y un formulario de contacto.
 
 **En línea:** [yrvin-arana.vercel.app](https://yrvin-arana.vercel.app/)
 
