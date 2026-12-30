@@ -1,6 +1,6 @@
 # Portafolio · Yrvins Arana
 
-Portafolio personal de **Yrvins Arana**, desarrollador Full Stack en Lima, Perú. Reúne mi perfil, los proyectos que construí, casos de estudio con las decisiones técnicas de cada uno, mi currículum y un formulario de contacto.
+Portafolio personal de **Yrvins Arana**, desarrollador Full Stack en Lima, Perú. Reúne mi perfil, los proyectos que construí, casos de estudio con las decisiones técnicas de cada uno, mi currículum y mis datos de contacto.
 
 **En línea:** [yrvin-arana.vercel.app](https://yrvin-arana.vercel.app/)
 
@@ -16,7 +16,7 @@ Portafolio personal de **Yrvins Arana**, desarrollador Full Stack en Lima, Perú
 - **Portafolio:** proyectos con enlace al sitio publicado, filtrables por categoría.
 - **Casos de estudio:** por cada proyecto, el problema, la solución, la arquitectura, las decisiones técnicas con código real y los resultados.
 - **Currículum:** educación, experiencia, habilidades y un botón para descargar el CV en PDF.
-- **Contacto:** formulario y datos de contacto.
+- **Contacto:** correo con botón para copiarlo, WhatsApp y mapa.
 
 ## Proyectos destacados
 
@@ -24,6 +24,7 @@ Portafolio personal de **Yrvins Arana**, desarrollador Full Stack en Lima, Perú
 | --- | --- | --- |
 | [Taller Freelancer](https://tallerfreelance.com/) · [código](https://github.com/yrvin-dev/taller-freelancer) | Dashboard para que un freelancer gestione proyectos, accesos, pagos y vencimientos | Next.js, TypeScript, Supabase (PostgreSQL), Vercel |
 | [Colegio Almirante Guillermo Brown](https://landing-colegio-agb.vercel.app/) | Web institucional con comunicados y eventos administrables | Astro, React, Tailwind CSS, Sanity |
+| [Landing editable para agencias](https://landing-servicios-sage.vercel.app/) · [código](https://github.com/yrvin-dev/landing-servicios) | Landing donde el cliente edita todo el contenido desde un CMS | Astro, React, Tailwind CSS, Strapi |
 
 ## Stack del sitio
 
